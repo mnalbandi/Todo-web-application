@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم ثبت نام</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; gap: 30px; }
+        div { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { display: block; margin-bottom: 1rem; padding: 0.5rem; width: 200px; }
+        h2 { width: 100%; padding: 0.7rem; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>اطلاعات تسک <%=user.id%></h1>
+        <h2><%=user.task%></h2>
+        <h2><%=user.completed%></h2>
+    </div>
+</body>
+</html>

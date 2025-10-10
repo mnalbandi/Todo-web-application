@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم ثبت نام</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; gap: 30px; }
+        form { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input { display: block; margin-bottom: 1rem; padding: 0.5rem; width: 200px; }
+        button { width: 100%; padding: 0.7rem; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <ul class="ul">
+
+    </ul>
+    
+<form action="/form" method="post">
+   <input type="text" name="task" placeholder="task" required>
+   <input type="text" name="completed" placeholder="true or fals" required>
+   <input type="number" name="id" placeholder="number" required>
+   <button type="submit">create new task</button>
+   </form>
+
+  
+    <script>
+        const api_server= async ()=>{
+            const res=await fetch("/api")
+            const data=await res.json()
+            const ul=document.querySelector(".ul")
+            data.forEach((user) => {
+                const li=document.createElement("li")
+                  li.innerText=`${user.task} - ${user.completed} - ${user.id}`
+                  ul.appendChild(li)
+            });
+        }
+        api_server()
+    </script>
+</body>
+</html>

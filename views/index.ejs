@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لیست کارها</title>
+    <style>
+      /* --- General and Reset Styles --- */
+      @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap");
+
+      :root {
+        --primary-color: #4a90e2; /* آبی شیک */
+        --danger-color: #e74c3c; /* قرمز برای حذف */
+        --success-color: #2ecc71; /* سبز برای تیک */
+        --light-bg: #f8f9fa;
+        --dark-text: #343a40;
+        --card-bg: #ffffff;
+        --border-color: #dee2e6;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      body {
+        font-family: "Vazirmatn", sans-serif;
+        background-color: var(--light-bg);
+        color: var(--dark-text);
+        margin: 0;
+        /* اضافه کردن یک فضای خالی در پایین صفحه به اندازه ارتفاع فرم */
+        padding: 2rem 2rem 260px 2rem;
+      }
+
+      /* --- Main Containers --- */
+      .task-list-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 600px;
+        margin: 0 auto; /* لیست کارها را در مرکز قرار می‌دهد */
+      }
+
+      .form-container {
+        position: fixed; /* کلید اصلی برای شناور ماندن */
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--card-bg);
+        /* سایه را به بالای کانتینر منتقل می‌کنیم */
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+        z-index: 1000; /* برای اطمینان از اینکه روی همه چیز باشد */
+        padding: 1.5rem;
+        box-sizing: border-box;
+      }
+
+      /* --- Task Card Styles --- */
+      .task-card {
+        list-style-type: none;
+        background-color: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .task-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .task-card li {
+        margin-bottom: 0;
+        font-size: 1.1rem;
+      }
+
+      .task-card .task-title {
+        font-weight: bold;
+      }
+
+      .task-card .task-status {
+        color: #777;
+      }
+
+      /* --- Controls inside Task Card (Checkbox and Delete Button) --- */
+      .task-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--border-color);
+        padding-top: 1rem;
+        margin-top: 1rem;
+      }
+
+      .checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+      }
+
+      .btn-check {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: var(--success-color); /* تغییر رنگ تیک */
+      }
+
+      .btn-del {
+        background-color: transparent;
+        color: var(--danger-color);
+        border: 1px solid var(--danger-color);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.2s, color 0.2s;
+      }
+
+      .btn-del:hover {
+        background-color: var(--danger-color);
+        color: white;
+      }
+
+      /* --- Form Styles --- */
+      form {
+        background: var(--card-bg);
+        padding: 0; /* padding به کانتینر منتقل شد */
+        border-radius: 12px;
+        box-shadow: none; /* سایه حذف شد */
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 450px; /* یک عرض حداکثری برای فرم در نظر می‌گیریم */
+        margin: 0 auto; /* فرم را در کانتینر شناور وسط‌چین می‌کند */
+      }
+
+      form h2 {
+        margin-top: 0;
+        text-align: center;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        box-sizing: border-box; /* برای محاسبه صحیح width */
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+      }
+
+      form .checkbox-wrapper {
+        justify-content: flex-start;
+      }
+
+      button[type="submit"] {
+        width: 100%;
+        padding: 0.8rem;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: bold;
+        transition: background-color 0.2s;
+      }
+
+      button[type="submit"]:hover {
+        background-color: #357abd; /* کمی تیره‌تر */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="task-list-container">
+      <% data.forEach(user => { %>
+      <ul class="task-card">
+        <li class="task-title" style="text-align: center;"><%= user.task %></li>
+        
+        <li class="task-title" style="border: 1px solid rgb(121, 116, 116); padding: 10px 5px;color: #777;border-radius: 10px;"><%= user.information %></li>
+        <li class="task-title"><%= user.time %></li>
+        <li class="task-status">
+          آیا انجام شده: <%= user.completed ? "بله 🫠" : "خیر 😴" %>
+        </li>
+        <div class="task-controls">
+          <label class="checkbox-wrapper">
+            <span>انجام شد</span>
+            <input type="checkbox" class="btn-check" data-id="<%= user._id %>"
+            <%= user.completed ? "checked" : '' %> >
+          </label>
+          <button class="btn-del" data-id="<%= user._id %>">حذف</button>
+        </div>
+      </ul>
+      <% }) %>
+    </div>
+
+    <div class="form-container">
+      <form action="/form" method="post">
+        <h2>کار جدید بسازید</h2>
+        <input type="text" name="task" placeholder="عنوان کار..." required />
+        <input type="text" name="information" placeholder="توضیحات..." required />
+        <input type="date" name="date"  required />
+        <label class="checkbox-wrapper">
+          <span>انجام شده</span>
+          <input type="checkbox" name="completed" />
+        </label>
+        <button type="submit">ایجاد کار جدید</button>
+      </form>
+    </div>
+
+    <script>
+      let buttons = document.querySelectorAll(".btn-del");
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const id_btn = button.dataset.id;
+          fetch("/form/delete/" + id_btn, { method: "delete" }).then((res) => {
+            if (res.ok) {
+              window.location.reload();
+            } else {
+              alert("Error deleting task");
+            }
+          });
+        });
+      });
+
+      let checkboxall = document.querySelectorAll(".btn-check");
+      checkboxall.forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+          const id_btn = checkbox.dataset.id;
+          fetch("/form/check/" + id_btn, { method: "put" }).then((res) => {
+            if (res.ok) {
+              window.location.reload();
+            } else {
+              alert("Error updating task");
+            }
+          });
+        });
+      });
+
+      
+    </script>
+  </body>
+</html>
