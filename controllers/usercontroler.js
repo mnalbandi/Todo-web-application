@@ -35,7 +35,7 @@ export const logging = async (req, res) => {
       res.status(500).json({ mesaage: "پسورد اشتباه است" });
     }
     
-    if(valipass){
+    else if(valipass){
       const token =Jwt.sign(
       { id: myuser._id },
       process.env.Secret_key,

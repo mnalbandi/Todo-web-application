@@ -4,7 +4,7 @@ import Jwt from "jsonwebtoken";
 const protect = async (req,res, next) => {
   let token;
   if(req.cookies.jwt){
-    token=req.cookies.Jwt
+    token=req.cookies.jwt
   }
   let authorization = req.headers.authorization;
   if(authorization && authorization.startsWith("Bearer")) {
