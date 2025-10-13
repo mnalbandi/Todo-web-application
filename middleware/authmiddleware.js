@@ -1,0 +1,28 @@
+import user from "../models/user.js";
+import Jwt from "jsonwebtoken";
+
+const protect = async (req,res, next) => {
+  let token;
+  if(req.cookies.jwt){
+    token=req.cookies.Jwt
+  }
+  let authorization = req.headers.authorization;
+  if(authorization && authorization.startsWith("Bearer")) {
+    token = await authorization.split(" ")[1];}
+    if(token){
+try {
+      
+      const decode = Jwt.verify(token, process.env.Secret_key);
+       req.user=await user.findById(decode.id).select("-password")
+       next()
+    } catch (err) {
+     res.redirect("/login")
+    }
+    }
+  else{
+    res.redirect("/login")
+  }  
+  
+  
+};
+export default protect;

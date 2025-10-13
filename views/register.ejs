@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت نام</title>
+    <style> /* استایل‌های ساده برای زیبایی */
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; }
+        form { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        input { display: block; margin-bottom: 1rem; padding: 0.5rem; width: 250px; }
+        button { width: 100%; padding: 0.7rem; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        a { color: #007bff; text-decoration: none; display: block; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <form action="/register" method="POST">
+        <h2>ایجاد حساب کاربری جدید</h2>
+        <input type="email" name="email" placeholder="ایمیل" required>
+        <input type="password" name="password" placeholder="رمز عبور" required>
+        <button type="submit">ثبت نام</button>
+        <a href="/login">حساب کاربری دارید؟ وارد شوید</a>
+    </form>
+</body>
+</html>

@@ -224,6 +224,10 @@ form button[type="submit"]:hover {
     </style>
   </head>
   <body>
+    <div style="text-align: right; padding: 1rem; background-color: #eee;">
+        کاربر وارد شده: <strong><%= usr.email %></strong>
+        <a href="/login" style="display: block;">خروج</a>
+    </div>
     <div class="task-list-container">
   <% if (data.length === 0) { %>
   <div class="empty-state">
