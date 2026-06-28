@@ -16,11 +16,12 @@ try {
        req.user=await user.findById(decode.id).select("-password")
        next()
     } catch (err) {
-     res.redirect("/login")
+            console.error('Token verification failed:', err.message); // لاگ کردن خطا برای دیباگ
+            res.status(401).json({ message: "توکن نامعتبر یا منقضی شده است" });
     }
     }
   else{
-    res.redirect("/login")
+    res.status(401).json({message:"token invalid"})
   }  
   
   
